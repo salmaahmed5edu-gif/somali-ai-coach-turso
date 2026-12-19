@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Somali AI Resume & Interview Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header>
+    <svg class="header-star" viewBox="0 0 100 100" aria-hidden="true">
+      <polygon fill="#fff" points="50,4 61,38 97,38 68,59 79,93 50,72 21,93 32,59 3,38 39,38"/>
+    </svg>
+
+    <button type="button" class="theme-btn" id="themeBtn">Dark / Light</button>
+
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <svg class="brand-logo" viewBox="0 0 120 120" aria-label="Somali AI Resume and Interview Coach Logo">
+          <defs>
+            <linearGradient id="bubbleGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#bubbleGrad)" stroke="#93c5fd" stroke-width="2.5"
+            d="M22 54c0-21 17-36 38-36 21 0 38 15 38 36 0 19-14 34-33 36l-18 14 4-16c-17-4-29-18-29-34z"/>
+          <circle cx="42" cy="40" r="3" fill="#bfdbfe"/>
+          <circle cx="64" cy="33" r="3" fill="#bfdbfe"/>
+          <circle cx="36" cy="60" r="3" fill="#bfdbfe"/>
+          <line x1="42" y1="40" x2="64" y2="33" stroke="#93c5fd" stroke-width="1.5"/>
+          <line x1="42" y1="40" x2="36" y2="60" stroke="#93c5fd" stroke-width="1.5"/>
+          <polygon fill="#ffffff"
+            points="52,33 56.5,45 69,45 58.8,52.5 62.8,65 52,57.5 41.2,65 45.2,52.5 35,45 47.5,45"/>
+          <rect x="65" y="34" width="28" height="36" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+          <path d="M79 34h14v12H79z" fill="#dbeafe"/>
+          <polyline points="82,41 85,44 90,38" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="70" y1="52" x2="88" y2="52" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="70" y1="58" x2="85" y2="58" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="70" y1="64" x2="80" y2="64" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">SOMALI AI</div>
+        <div class="brand-sub">RESUME &amp; INTERVIEW COACH</div>
+      </div>
+
+      <h1 class="hero-h1">Somali AI Resume &amp; Interview Coach</h1>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Auth Card (OTP Flow) -->
+    <section class="card auth-box" id="authSection">
+      <h3>Student Sign In · Gelitaanka Ardayga</h3>
+
+      <div id="step1">
+        <label for="studentName">Full Name · Magacaaga</label>
+        <input type="text" id="studentName" placeholder="tusaale: Salma Ahmed">
+
+        <label for="studentEmail">Email · Iimaylkaaga</label>
+        <input type="email" id="studentEmail" placeholder="name@example.com">
+
+        <div class="row">
+          <button type="button" class="btn-primary" id="sendOtpBtn">Send Code · Dir Koodhka</button>
+        </div>
+      </div>
+
+      <div id="step2" class="hidden">
+        <div class="demo-code" id="demoCodeBox">000000</div>
+        <label for="otpInput">Enter 6-Digit Code · Geli Koodhka 6-da Lambar</label>
+        <input type="text" id="otpInput" maxlength="6" placeholder="123456">
+
+        <div class="row">
+          <button type="button" class="btn-primary" id="verifyBtn">Verify & Sign In · Xaqiiji oo Gal</button>
+        </div>
+      </div>
+
+      <p class="msg" id="authMsg"></p>
+    </section>
+
+    <div id="appSection" class="hidden">
+      <!-- 4-Step Setup Wizard (Welcome -> Goals -> Setup -> Get started) -->
+      <section class="card wizard-wrap" id="wizardSection">
+        <div class="stepper" id="stepperBar">
+          <div class="step-item active" data-step-indicator="1">
+            <span class="step-dot">1</span>
+            <span>Welcome</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" data-step-indicator="2">
+            <span class="step-dot">2</span>
+            <span>Goals</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" data-step-indicator="3">
+            <span class="step-dot">3</span>
+            <span>Setup</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" data-step-indicator="4">
+            <span class="step-dot">4</span>
+            <span>Get started</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Welcome -->
+        <div class="wizard-panel" id="wizStep1">
+          <h2 class="wiz-title">Welcome to Somali AI Coach</h2>
+          <p class="wiz-sub">Let's personalise your interview &amp; CV practice experience.</p>
+          <div class="wiz-two-col">
+            <div>
+              <label for="wizFirstName">First Name *</label>
+              <input type="text" id="wizFirstName" placeholder="Salma">
+            </div>
+            <div>
+              <label for="wizLastName">Last Name</label>
+              <input type="text" id="wizLastName" placeholder="Ahmed">
+            </div>
+          </div>
+          <p class="wiz-hint">This quick setup tailors your questions and pitch to your goals.</p>
+          <div class="wizard-actions">
+            <span></span>
+            <button type="button" class="btn-primary" id="wizNext1">Next · Goals →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Goals -->
+        <div class="wizard-panel hidden" id="wizStep2">
+          <h2 class="wiz-title">Your Goals</h2>
+          <p class="wiz-sub">Which of the following best describes your goal?</p>
+          <div class="goals-grid">
+            <button type="button" class="goal-card selected" data-goal="Improve my interview skills overall">
+              <div class="goal-badge">◎</div>
+              <div class="goal-title">Improve my interview skills overall</div>
+              <div class="goal-desc">Enhance your general interview confidence and structure</div>
+            </button>
+            <button type="button" class="goal-card" data-goal="Land a specific role I am targeting">
+              <div class="goal-badge">🎯</div>
+              <div class="goal-title">Land a specific role I am targeting</div>
+              <div class="goal-desc">Prepare for interviews at your target company or role</div>
+            </button>
+            <button type="button" class="goal-card" data-goal="Admissions / program entrance">
+              <div class="goal-badge">🎓</div>
+              <div class="goal-title">Admissions / program entrance</div>
+              <div class="goal-desc">Prepare for scholarship, university, or program interviews</div>
+            </button>
+          </div>
+          <p class="wiz-hint">You can change this anytime inside the dashboard.</p>
+          <div class="wizard-actions">
+            <button type="button" class="btn-ghost" id="wizBack2">← Back</button>
+            <button type="button" class="btn-primary" id="wizNext2">Next · Setup →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Setup -->
+        <div class="wizard-panel hidden" id="wizStep3">
+          <h2 class="wiz-title">Let's tailor your interview coaching in under a minute.</h2>
+          <div class="setup-box">
+            <label for="wizRoleSelect">Select a target role or track</label>
+            <select id="wizRoleSelect">
+              <option value="it">IT &amp; Cybersecurity</option>
+              <option value="dev">Junior Web Developer</option>
+              <option value="fin">Business &amp; Finance</option>
+              <option value="custom">Custom Role · Shaqo Kale</option>
+            </select>
+          </div>
+          <div class="setup-box">
+            <label for="wizInterviewType">Interview type</label>
+            <select id="wizInterviewType">
+              <option value="Standard Interview">Standard Interview</option>
+              <option value="Behavioral & STAR">Behavioral &amp; STAR</option>
+              <option value="Technical & Role">Technical &amp; Role</option>
+            </select>
+          </div>
+          <div class="setup-box">
+            <label for="wizTimeline">Timeline</label>
+            <select id="wizTimeline">
+              <option value="Interview in 2–4 weeks">Interview in 2–4 weeks</option>
+              <option value="Interview this week">Interview this week</option>
+              <option value="General practice">General practice</option>
+            </select>
+          </div>
+          <div class="wizard-actions">
+            <button type="button" class="btn-ghost" id="wizBack3">← Back</button>
+            <button type="button" class="btn-primary" id="wizNext3">Next · Get started →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Get started -->
+        <div class="wizard-panel hidden" id="wizStep4">
+          <h2 class="wiz-title">Get started</h2>
+          <p class="wiz-sub">We help you practice CV readiness, STAR answers, employer questions, and your elevator pitch.</p>
+
+          <div class="setup-box">
+            <div class="toggle-row">
+              <div>
+                <strong>Enable bilingual practice mode</strong>
+                <div class="wiz-desc">Show English, Somali, or both during your practice session</div>
+              </div>
+              <input type="checkbox" id="wizBilingualToggle" checked>
+            </div>
+          </div>
+
+          <div class="setup-box">
+            <div class="toggle-row">
+              <div>
+                <strong>Save my checklist &amp; setup to my account</strong>
+                <div class="wiz-desc">Keep your progress saved so it is here next time you sign in</div>
+              </div>
+              <input type="checkbox" id="wizSaveToggle" checked>
+            </div>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" class="btn-ghost" id="wizBack4">← Back</button>
+            <button type="button" class="btn-primary" id="wizCompleteBtn">Complete ✓</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Dashboard Shell (Sidebar + Content Area) -->
+      <div class="dash-shell hidden" id="dashboardShell">
+        <aside class="dash-sidebar card no-print">
+          <div class="sidebar-label">MAIN MENU</div>
+          <button type="button" class="side-nav-btn active" id="navDashBtn" data-tab="coach">
+            <span>📊</span> Dashboard
+          </button>
+          <button type="button" class="side-nav-btn" id="navPitchBtn" data-tab="pitch">
+            <span>🎤</span> Elevator Pitch
+          </button>
+          <button type="button" class="side-nav-btn" id="reopenWizardBtn">
+            <span>⚙️</span> Setup Wizard
+          </button>
+
+          <div class="sidebar-footer-card">
+            <div class="sidebar-mini-title" id="sidebarGoalTitle">Improve my interview skills overall</div>
+            <div class="sidebar-mini-sub" id="sidebarTimelineSub">Interview in 2–4 weeks</div>
+          </div>
+        </aside>
+
+        <main class="dash-main">
+          <!-- Top Utility Bar -->
+          <div class="card top-bar">
+            <div>
+              <span class="crumb-muted">Home &gt; </span>
+              <strong id="crumbCurrent">Dashboard</strong>
+            </div>
+            <div class="row" style="margin-top: 0;">
+              <select id="langSelect" aria-label="Language" style="width: auto;">
+                <option value="both">Bilingual · Labada</option>
+                <option value="en">English Only</option>
+                <option value="so">Af-Soomaali Kaliya</option>
+              </select>
+              <button type="button" class="btn-ghost btn-small" id="logoutBtn">Log Out</button>
+            </div>
+          </div>
+
+          <!-- Profile & Streak Banner -->
+          <section class="card profile-banner">
+            <div class="profile-left">
+              <div class="avatar-circle" id="avatarInitials">SA</div>
+              <div>
+                <h2 class="profile-name" id="welcomeText">Salma Ahmed</h2>
+                <div class="profile-meta" id="profileMetaText">Standard Interview · Interview in 2–4 weeks</div>
+                <div class="row no-print">
+                  <button type="button" class="btn-ghost btn-small" id="editSetupQuickBtn">Edit Setup</button>
+                  <button type="button" class="btn-ghost btn-small" id="printReportBtn">🖨️ Print / Save</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-stats-grid">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Streak</div>
+                <div class="mini-stat-val ok">1 days</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Interview Type</div>
+                <div class="mini-stat-val" id="statInterviewType">Standard</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Language Mode</div>
+                <div class="mini-stat-val" id="statLangMode">Bilingual</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Checklist</div>
+                <div class="mini-stat-val" id="statChecklistMini">0 / 4</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sub-Tabs inside Dashboard -->
+          <div class="subtabs-bar no-print">
+            <button type="button" class="subtab-btn active" data-subtab="overview">Overview</button>
+            <button type="button" class="subtab-btn" data-subtab="interview">Interview Prep</button>
+            <button type="button" class="subtab-btn" data-subtab="star">STAR &amp; Employer Qs</button>
+            <button type="button" class="subtab-btn" data-subtab="pitchTab">Elevator Pitch</button>
+          </div>
+
+          <!-- 4-Card KPI Row -->
+          <div class="kpi-row">
+            <div class="card kpi-card">
+              <div class="kpi-label">CV READINESS SCORE</div>
+              <div class="kpi-val" id="kpiScoreVal">-- / 100</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">TARGET ROLE</div>
+              <div class="kpi-val" id="kpiRoleVal">IT &amp; Cybersecurity</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">QUESTION SET</div>
+              <div class="kpi-val" id="kpiSetVal">Set 1 / 4</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">PRACTICE CHECKLIST</div>
+              <div class="kpi-val" id="kpiCheckVal">0 / 4</div>
+            </div>
+          </div>
+
+          <!-- Coach Page -->
+          <div id="coachPage">
+            <div class="grid">
+              <section class="card">
+                <h3>Your CV &amp; Target Role</h3>
+
+                <label for="roleSelect">Target Role · Shaqada</label>
+                <select id="roleSelect">
+                  <option value="it">IT &amp; Cybersecurity</option>
+                  <option value="dev">Junior Web Developer</option>
+                  <option value="fin">Business &amp; Finance</option>
+                  <option value="custom">Custom Role · Shaqo Kale</option>
+                </select>
+
+                <div id="customRoleBox" class="hidden">
+                  <label for="customRoleInput">Custom Job Title · Magaca Shaqada Kale</label>
+                  <input type="text" id="customRoleInput" placeholder="tusaale: Barista, Sales, Marine, Content Creator">
+                </div>
+
+                <label for="cvInput">CV Summary / Skills · Xirfadahaaga</label>
+                <textarea id="cvInput" placeholder="Ku qor ama ku dheji xirfadahaaga, waxbarashadaada, iyo khibraddaada..."></textarea>
+
+                <div class="row">
+                  <button type="button" class="chip" data-sample="it">Sample: IT</button>
+                  <button type="button" class="chip" data-sample="dev">Sample: Web Dev</button>
+                  <button type="button" class="chip" data-sample="fin">Sample: Finance</button>
+                </div>
+
+                <div class="row">
+                  <button type="button" class="btn-primary" id="analyzeBtn">Analyze CV · Falanqee</button>
+                  <button type="button" class="btn-ghost" id="clearBtn">Clear · Tirtir</button>
+                </div>
+              </section>
+
+              <section class="card" id="reportCard">
+                <p>Halkan waxaa ka soo bixi doonta natiijada CV-ga iyo 4 su'aalood oo wareysi ah.</p>
+              </section>
+            </div>
+
+            <section class="card" id="checklistSection">
+              <h3>Practice Checklist · Liiska Diyaargarowga</h3>
+              <div id="checklistBox"></div>
+              <p class="msg ok" id="checklistProgress"></p>
+            </section>
+          </div>
+
+          <!-- Elevator Pitch Page -->
+          <div id="pitchPage" class="hidden">
+            <section class="card" id="pitchGuideCard"></section>
+
+            <div class="grid">
+              <section class="card">
+                <h3 id="pitchFormTitle"></h3>
+
+                <label for="pitchNameInput" id="pitchNameLabel"></label>
+                <input type="text" id="pitchNameInput" placeholder="tusaale: Salma">
+
+                <label for="pitchRoleInput" id="pitchRoleLabel"></label>
+                <input type="text" id="pitchRoleInput" placeholder="tusaale: Accountant, IT Support, Web Developer">
+
+                <label for="pitchSkillsInput" id="pitchSkillsLabel"></label>
+                <textarea id="pitchSkillsInput" placeholder="tusaale: khibrad 5 sano ah oo yareynta kharashaadka shirkadaha yaryar, Excel, miisaaniyad..."></textarea>
+
+                <label for="pitchCompanyInput" id="pitchCompanyLabel"></label>
+                <input type="text" id="pitchCompanyInput" placeholder="tusaale: shirkaddiinnu / your company">
+
+                <div class="row">
+                  <button type="button" class="btn-primary" id="generatePitchBtn"></button>
+                  <button type="button" class="btn-ghost" id="syncFromCoachBtn"></button>
+                </div>
+              </section>
+
+              <section class="card" id="pitchOutputCard"></section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-brand">Somali AI Resume &amp; Interview Coach</div>
+        <div class="footer-text">
+          Bilingual interview preparation, CV readiness checks, and elevator pitch builder for students and job seekers.
+        </div>
+        <div class="footer-text">
+          Diyaarinta wareysiga, hubinta CV-ga, iyo samaynta Elevator Pitch oo Af-Soomaali iyo Ingiriisi ah.
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">Sections · Qaybaha</div>
+        <ul class="footer-links">
+          <li><a href="#coachPage" id="footCoachLink">CV &amp; Interview Coach</a></li>
+          <li><a href="#pitchPage" id="footPitchLink">Elevator Pitch</a></li>
+          <li><a href="#checklistSection" id="footCheckLink">Practice Checklist</a></li>
+          <li><a href="#top">Back to Top · Kor U Noqo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">Project &amp; Privacy · Xogta</div>
+        <div class="footer-text">Created by <strong>Salma Ahmed Mohamed</strong></div>
+        <div class="footer-text">Checklist &amp; setup are saved securely to your account.</div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">Contact · Xiriirka</div>
+        <ul class="footer-links">
+          <li><a href="mailto:salmaahmed5edu@gmail.com">Email: salmaahmed5edu@gmail.com</a></li>
+          <li><a href="tel:+252612730334">Phone: +252 61 273 0334</a></li>
+          <li><a href="https://www.instagram.com/im_s4lm4?evlk=cHNiNHFtYXk3Ynkx" target="_blank" rel="noopener noreferrer">Instagram: im_s4lm4</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Somali AI Resume &amp; Interview Coach</span>
+      <span>Somali · English · Bilingual</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
